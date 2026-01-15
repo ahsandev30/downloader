@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SocialStream</title>
+    <title>StreamSnatcher - Next-Gen Video Downloader</title>
     <link
       rel="icon"
       type="image/png"
@@ -14,621 +14,1362 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-      body {
-        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-        background: linear-gradient(135deg, #009ffd, #2a2a72, #f09819);
-        background-size: 400% 400%;
-        animation: gradientShift 15s ease infinite;
-        color: #fff;
+      :root {
+        --primary: #fbbf24;
+        --primary-dark: #f59e0b;
+        --secondary: #fcd34d;
+        --accent: #fde047;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --error: #ef4444;
+        --bg-primary: #ffffff;
+        --bg-secondary: #fffbeb;
+        --bg-card: #ffffff;
+        --text-primary: #1f2937;
+        --text-secondary: #4b5563;
+        --border: #fbbf24;
+        --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      * {
         margin: 0;
         padding: 0;
+        box-sizing: border-box;
       }
 
-      @keyframes gradientShift {
-        0% {
-          background-position: 0% 50%;
-        }
-        50% {
-          background-position: 100% 50%;
-        }
-        100% {
-          background-position: 0% 50%;
-        }
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: #fafafa;
+        color: var(--text-primary);
+        overflow-x: hidden;
+        position: relative;
+        min-height: 100vh;
+        line-height: 1.6;
       }
 
+      /* Navbar */
       .navbar {
-        background: rgba(0, 0, 0, 0.7);
-        padding: 15px 30px;
+        background: #ffffff;
+        border-bottom: 1px solid #e5e7eb;
+        padding: 1.25rem 2rem;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
         position: sticky;
         top: 0;
         z-index: 1000;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
       }
 
-      .navbar .logo img {
-        height: 40px;
-        width: auto;
+      .navbar.scrolled {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #1f2937;
+        text-decoration: none;
+      }
+
+      .logo img {
+        width: 42px;
+        height: 42px;
+        border-radius: 8px;
       }
 
       .nav-links {
         display: flex;
-        gap: 20px;
+        gap: 2rem;
+        align-items: center;
       }
 
-      .navbar a {
-        color: #fff;
+      .nav-link {
+        color: #1f2937;
         text-decoration: none;
-        font-weight: 500;
-        transition: 0.3s;
+        font-weight: 600;
+        font-size: 0.9rem;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        transition: all 0.3s ease;
       }
 
-      .navbar a:hover {
-        color: #f09819;
+      .nav-link:hover {
+        background: #f59e0b;
+        color: #ffffff;
+      }
+
+      .nav-link.active {
+        background: #f59e0b;
+        color: #ffffff;
       }
 
       .menu-toggle {
         display: none;
-        font-size: 2rem;
+        background: none;
+        border: none;
+        color: #1f2937;
+        font-size: 1.5rem;
         cursor: pointer;
-        color: #fff;
+        padding: 0.5rem;
       }
 
+      /* Hero Section */
+      .hero {
+        text-align: center;
+        padding: 2rem 2rem 3rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-badge {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: clamp(3rem, 8vw, 5rem);
+        font-weight: 900;
+        line-height: 1.1;
+        margin-bottom: 1.5rem;
+        color: #1f2937;
+      }
+
+      .hero p {
+        font-size: 1.25rem;
+        color: var(--text-secondary);
+        max-width: 600px;
+        margin: 0 auto 3rem;
+      }
+
+      /* Platform Cards */
+      .platforms {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+        gap: 1.25rem;
+        margin-bottom: 4rem;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      /* No carousel on mobile */
+      .platforms-carousel {
+        display: none !important;
+      }
+
+      .platform {
+        background: #ffffff;
+        border: none;
+        border-radius: 16px;
+        padding: 1.5rem 1rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
+
+      .platform:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(251, 191, 36, 0.2);
+      }
+
+      .platform i {
+        font-size: 2rem;
+        margin-bottom: 0.75rem;
+        display: block;
+      }
+
+      .platform span {
+        display: block;
+        font-weight: 600;
+        font-size: 0.8rem;
+        color: #374151;
+      }
+
+      /* Platform Colors */
+      .platform.youtube i { color: #ff0000; }
+      .platform.instagram i { color: #e4405f; }
+      .platform.tiktok i { color: #000000; }
+      .platform.facebook i { color: #1877f2; }
+      .platform.twitter i { color: #1da1f2; }
+      .platform.pinterest i { color: #e60023; }
+
+      /* Main Container */
+      .container {
+        max-width: 750px;
+        margin: 0 auto 4rem;
+        padding: 0 2rem;
+        position: relative;
+        z-index: 1;
+      }
+
+      .download-card {
+        background: #ffffff;
+        border: none;
+        border-radius: 24px;
+        padding: 3rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07), 0 10px 20px rgba(0, 0, 0, 0.05);
+      }
+
+      /* Input Group */
+      .input-group {
+        position: relative;
+        margin-bottom: 2rem;
+      }
+
+      .input-wrapper {
+        position: relative;
+      }
+
+      .url-input {
+        width: 100%;
+        padding: 1.25rem 3.5rem 1.25rem 1.5rem;
+        background: #f9fafb;
+        border: 2px solid #e5e7eb;
+        border-radius: 16px;
+        color: var(--text-primary);
+        font-size: 1rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+      }
+
+      .url-input::placeholder {
+        color: #9ca3af;
+      }
+
+      .url-input:focus {
+        outline: none;
+        border-color: #fbbf24;
+        background: #ffffff;
+        box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.1);
+      }
+
+      .input-icon {
+        position: absolute;
+        right: 1.25rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #9ca3af;
+        font-size: 1.25rem;
+        pointer-events: none;
+      }
+
+      /* Quality Selector - REMOVED */
+
+      /* Download Button */
+      .download-btn {
+        width: 100%;
+        background: #fbbf24;
+        border: none;
+        color: #1f2937;
+        padding: 1.25rem 2rem;
+        border-radius: 16px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3);
+      }
+
+      .download-btn:hover {
+        background: #f59e0b;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(251, 191, 36, 0.4);
+      }
+
+      .download-btn:active {
+        transform: translateY(0);
+      }
+
+      .download-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      /* Download Progress */
+      .progress-container {
+        margin-top: 1.5rem;
+        display: none;
+        background: #f9fafb;
+        border-radius: 16px;
+        padding: 1.5rem;
+        border: none;
+      }
+
+      .progress-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+        font-size: 0.9rem;
+        color: #6b7280;
+        font-weight: 600;
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 10px;
+        background: #e5e7eb;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 0.75rem;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: #fbbf24;
+        border-radius: 10px;
+        width: 0%;
+        transition: width 0.3s ease;
+      }
+
+      .progress-text {
+        text-align: center;
+        font-size: 0.875rem;
+        color: #4b5563;
+        font-weight: 600;
+      }
+
+      /* Spinner */
+      .spinner {
+        width: 24px;
+        height: 24px;
+        border: 3px solid #fffbeb;
+        border-top-color: #1f2937;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        display: none;
+      }
+
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+
+      /* Preview Card */
+      .preview-card {
+        margin-top: 2rem;
+        background: #f9fafb;
+        border: none;
+        border-radius: 20px;
+        padding: 2rem;
+        display: none;
+      }
+
+      .preview-thumbnail {
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+        border-radius: 16px;
+        margin: 0 auto 1.5rem;
+        display: block;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .preview-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+        color: #1f2937;
+      }
+
+      .preview-source {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: #fbbf24;
+        color: #1f2937;
+        padding: 0.5rem 1rem;
+        border-radius: 10px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+      }
+
+      /* Guide Section */
+      .guide {
+        max-width: 1200px;
+        margin: 5rem auto;
+        padding: 0 2rem;
+        text-align: center;
+      }
+
+      .guide h2 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+        color: #1f2937;
+        letter-spacing: -0.02em;
+      }
+
+      .guide-subtitle {
+        font-size: 1.125rem;
+        color: #6b7280;
+        margin-bottom: 4rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .guide-steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+      }
+
+      .step {
+        background: #ffffff;
+        border: none;
+        border-radius: 20px;
+        padding: 2.5rem 2rem;
+        text-align: center;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
+
+      .step:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .step-icon {
+        font-size: 3rem;
+        color: #fbbf24;
+        margin-bottom: 1.5rem;
+      }
+
+      .step h3 {
+        font-size: 1.35rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: #1f2937;
+      }
+
+      .step p {
+        color: #6b7280;
+        line-height: 1.7;
+        font-size: 0.95rem;
+      }
+
+      /* Footer */
+      .footer {
+        background: #fbbf24;
+        border-top: none;
+        padding: 2.5rem 2rem 2rem;
+        text-align: center;
+        margin-top: 6rem;
+      }
+
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .social-links {
+        display: flex;
+        justify-content: center;
+        gap: 1.25rem;
+        margin-bottom: 1.75rem;
+        flex-wrap: wrap;
+      }
+
+      .social-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        background: transparent;
+        border: none;
+        color: #1f2937;
+        text-decoration: none;
+        font-size: 1.5rem;
+        transition: all 0.3s ease;
+        border-radius: 12px;
+      }
+
+      .social-link:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-3px);
+      }
+
+      .footer-text {
+        color: #1f2937;
+        font-size: 0.95rem;
+        line-height: 1.8;
+        font-weight: 500;
+      }
+
+      .footer-text a {
+        color: #1f2937;
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      .footer-text a:hover {
+        text-decoration: underline;
+      }
+
+      /* Responsive Design */
       @media (max-width: 768px) {
-        .menu-toggle {
-          display: block;
+        .navbar {
+          padding: 1rem;
         }
 
         .nav-links {
           position: absolute;
-          top: 70px;
+          top: 100%;
           left: 0;
           right: 0;
-          background: rgba(0, 0, 0, 0.95);
-          flex-direction: column;
-          align-items: center;
-          gap: 15px;
-          padding: 20px 0;
-          display: none;
+          background: #ffffff;
+          border: 1px solid #e5e7eb;
+          border-top: none;
           border-radius: 0 0 12px 12px;
-          animation: slideDown 0.4s ease;
+          flex-direction: column;
+          padding: 1rem;
+          gap: 0.5rem;
+          display: none;
+          align-items: flex-start;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
         }
 
         .nav-links.show {
           display: flex;
         }
 
-        .nav-links a {
-          font-size: 1.2rem;
+        .nav-link {
+          text-align: left;
           width: 100%;
-          text-align: center;
-          padding: 10px 0;
+          justify-content: flex-start;
         }
 
-        @keyframes slideDown {
-          from {
-            transform: translateY(-20px);
-            opacity: 0;
-          }
-          to {
-            transform: translateY(0);
-            opacity: 1;
-          }
+        .menu-toggle {
+          display: block;
         }
-      }
 
-      .hero {
-        text-align: center;
-        padding: 60px 20px 20px;
-      }
-
-      .hero h1 {
-        font-size: 2.4rem;
-        margin-bottom: 10px;
-        color: #ffda79;
-        text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-      }
-
-      .platforms {
-        display: flex;
-        justify-content: center;
-        gap: 25px;
-        margin-bottom: 25px;
-        flex-wrap: wrap;
-      }
-
-      .platform {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 8px;
-        padding: 15px;
-        border-radius: 12px;
-        color: #fff;
-        cursor: pointer;
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-      }
-
-      .platform i {
-        font-size: 2.3rem;
-        animation: pulse 2s infinite;
-      }
-
-      .platform span {
-        font-size: 0.9rem;
-        font-weight: 500;
-      }
-
-      .platform:hover {
-        transform: scale(1.1);
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
-      }
-
-      .platform.youtube {
-        background: #ff0000;
-      }
-
-      .platform.instagram {
-        background: linear-gradient(45deg, #fd1d1d, #e1306c, #c13584, #833ab4);
-      }
-
-      .platform.tiktok {
-        background: linear-gradient(45deg, #69c9d0, #010101, #ee1d52);
-      }
-
-      .platform.facebook {
-        background: #1877f2;
-      }
-
-      .platform.snapchat {
-        background: #fffc00;
-        color: #000;
-      }
-
-      @keyframes pulse {
-        0%,
-        100% {
-          transform: scale(1);
+        .hero {
+          padding: 1.5rem 1rem 2rem;
         }
-        50% {
-          transform: scale(1.15);
+
+        .hero h1 {
+          font-size: 2.25rem;
+        }
+
+        .hero p {
+          font-size: 1.05rem;
+        }
+
+        .container {
+          padding: 0 1rem;
+          margin-bottom: 3rem;
+        }
+
+        .download-card {
+          padding: 2rem 1.5rem;
+        }
+
+        .platforms {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 1rem;
+        }
+
+        /* Remove last icon center on mobile since we have 6 icons now */
+        .platform:last-child {
+          grid-column: auto;
+          max-width: none;
+          margin: 0;
+        }
+
+        .platform {
+          padding: 1.25rem 0.75rem;
+        }
+
+        .platform i {
+          font-size: 1.75rem;
+        }
+
+        .platform span {
+          font-size: 0.7rem;
+        }
+
+        .download-card {
+          padding: 2rem 1.5rem;
+        }
+          padding: 2rem 1rem 1.5rem;
+        }
+
+        .footer-content {
+          padding: 0;
+        }
+
+        .footer-text {
+          font-size: 0.8rem;
+          line-height: 1.6;
         }
       }
 
-      .container {
-        max-width: 600px;
-        margin: 0 auto 50px;
-        padding: 30px;
-        background: rgba(255, 255, 255, 0.1);
-        border-radius: 15px;
-        backdrop-filter: blur(10px);
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-        text-align: center;
-      }
+      @media (max-width: 480px) {
+        .hero h1 {
+          font-size: 2rem;
+        }
 
-      input[type="text"] {
-        width: 80%;
-        padding: 12px 15px;
-        border: none;
-        border-radius: 8px;
-        margin-bottom: 15px;
-        font-size: 1rem;
-      }
+        .hero p {
+          font-size: 1rem;
+        }
 
-      input[type="text"]:focus {
-        outline: 2px solid #f09819;
-      }
+        .hero p {
+          font-size: 1.125rem;
+        }
 
-      button {
-        background: linear-gradient(45deg, #ff512f, #f09819);
-        border: none;
-        color: #fff;
-        padding: 12px 25px;
-        font-size: 1rem;
-        font-weight: bold;
-        border-radius: 8px;
-        cursor: pointer;
-        transition: 0.3s ease;
-      }
+        .download-card {
+          padding: 1.5rem 1rem;
+        }
 
-      button:hover {
-        background: linear-gradient(45deg, #f09819, #ffda79);
-        transform: scale(1.05);
-      }
+        .platforms {
+          display: none;
+        }
 
-      .guide {
-        max-width: 900px;
-        margin: 40px auto;
-        padding: 30px;
-        background: rgba(255, 255, 255, 0.08);
-        border-radius: 15px;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-      }
+        .platforms-carousel {
+          display: block;
+        }
 
-      .guide h2 {
-        color: #ffda79;
-        font-size: 1.6rem;
-        margin-bottom: 20px;
-        text-align: center;
-      }
+        .quality-selector {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          grid-template-rows: auto auto auto;
+          gap: 0.5rem;
+          justify-items: center;
+          max-width: 280px;
+          margin-left: auto;
+          margin-right: auto;
+        }
 
-      .guide-steps {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 20px;
-      }
+        .quality-btn {
+          width: 100%;
+          max-width: 130px;
+          padding: 0.625rem 0.75rem;
+          font-size: 0.75rem;
+        }
 
-      .step {
-        background: rgba(0, 0, 0, 0.95);
-        padding: 20px;
-        border-radius: 12px;
-        text-align: center;
-        transition: transform 0.3s ease;
-      }
+        .quality-btn:nth-child(5) {
+          grid-column: 1 / -1;
+          justify-self: center;
+          max-width: 130px;
+        }
 
-      .step:hover {
-        transform: translateY(-5px);
-      }
+        .footer {
+          margin-top: 2rem;
+          padding: 1.5rem 1rem 1rem;
+        }
 
-      .step i {
-        font-size: 2rem;
-        margin-bottom: 10px;
-        background: linear-gradient(45deg, #009ffd, #8e2de2, #ff512f);
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-      }
+        .social-links {
+          gap: 0.75rem;
+          margin-bottom: 1.25rem;
+        }
 
-      .step p {
-        font-size: 0.95rem;
-        color: #eee;
-      }
+        .social-link {
+          font-size: 1.3rem;
+        }
 
-      footer {
-        background: #222;
-        color: #fff;
-        text-align: center;
-        padding: 20px 10px;
-        margin-top: 30px;
-        font-size: 14px;
-      }
-
-      footer p {
-        margin: 0;
-        font-size: 15px;
-      }
-
-      footer a {
-        color: #00aced;
-        text-decoration: none;
-        margin: 0 5px;
-        font-weight: bold;
-      }
-
-      footer a:hover {
-        text-decoration: underline;
-      }
-
-      .social-links {
-        display: flex;
-        justify-content: center;
-        gap: 15px;
-        margin-top: 18px;
-        flex-wrap: wrap;
-      }
-
-      .social-links a {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 10px 18px;
-        border-radius: 8px;
-        color: #fff;
-        text-decoration: none;
-        font-weight: 500;
-        font-size: 14px;
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-      }
-
-      .social-links a:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-      }
-
-      .social-links .facebook {
-        background: #1877f2;
-      }
-      .social-links .twitter {
-        background: #1da1f2;
-      }
-      .social-links .instagram {
-        background: linear-gradient(45deg, #fd1d1d, #e1306c, #c13584, #833ab4);
-      }
-      .social-links .linkedin {
-        background: #0077b5;
-      }
-
-      #spinner {
-        border: 4px solid rgba(255, 255, 255, 0.2);
-        border-left-color: #f9ca24;
-        border-radius: 50%;
-        width: 40px;
-        height: 40px;
-        animation: spin 1s linear infinite;
-        margin: 15px auto;
-        display: none;
-      }
-
-      @keyframes spin {
-        to {
-          transform: rotate(360deg);
+        .footer-text {
+          font-size: 0.75rem;
+          padding: 0 0.5rem;
         }
       }
-
-      #preview {
-        margin-top: 20px;
-        display: none;
-        background: rgba(255, 255, 255, 0.1);
-        padding: 20px;
-        border-radius: 12px;
+      ::-webkit-scrollbar {
+        width: 8px;
       }
 
-      #preview img {
-        border-radius: 12px;
-        margin-bottom: 15px;
-        max-width: 100%;
+      ::-webkit-scrollbar-track {
+        background: #ffffff;
       }
 
-      #title {
-        margin: 10px 0;
-        font-size: 1.2rem;
-        font-weight: bold;
+      ::-webkit-scrollbar-thumb {
+        background: #fbbf24;
+        border-radius: 4px;
       }
 
-      #source {
-        font-size: 0.9rem;
-        color: #ccc;
+      ::-webkit-scrollbar-thumb:hover {
+        background: #f59e0b;
+      }
+
+      /* Selection */
+      ::selection {
+        background: #fbbf24;
+        color: #1f2937;
       }
     </style>
   </head>
   <body>
-    <div class="navbar">
-      <div class="logo">
-        <img
-          src="https://i.ibb.co/BVJVdGqL/logo-removebg-preview.png"
-          alt="Logo"
-        />
+    <nav class="navbar" id="navbar">
+      <a href="#" class="logo">
+        <img src="https://i.ibb.co/BVJVdGqL/logo-removebg-preview.png" alt="StreamSnatcher" />
+        StreamSnatcher
+      </a>
+      
+      <button class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+      
+      <div class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#guide" class="nav-link">Guide</a>
+        <a href="#contact" class="nav-link">Contact</a>
       </div>
-      <div class="menu-toggle"><i class="fas fa-bars"></i></div>
-      <div class="nav-links">
-        <a href="#home">Home</a>
-        <a href="#guide">User Guide</a>
-        <a href="#contact">Contact</a>
+    </nav>
+
+    <main>
+      <section class="hero" id="home">
+        <h1>StreamSnatcher</h1>
+        <p>Download high-quality videos from any platform with lightning speed. Support for 4K, 1080p, and crystal-clear audio. Your favorite content, now offline.</p>
+        
+        <div class="platforms">
+          <div class="platform youtube">
+            <i class="fab fa-youtube"></i>
+            <span>YouTube</span>
+          </div>
+          <div class="platform instagram">
+            <i class="fab fa-instagram"></i>
+            <span>Instagram</span>
+          </div>
+          <div class="platform tiktok">
+            <i class="fab fa-tiktok"></i>
+            <span>TikTok</span>
+          </div>
+          <div class="platform facebook">
+            <i class="fab fa-facebook"></i>
+            <span>Facebook</span>
+          </div>
+          <div class="platform twitter">
+            <i class="fab fa-twitter"></i>
+            <span>Twitter</span>
+          </div>
+          <div class="platform pinterest">
+            <i class="fab fa-pinterest"></i>
+            <span>Pinterest</span>
+          </div>
+        </div>
+
+        <!-- Mobile Carousel - Continuous Flow -->
+        <div class="platforms-carousel">
+          <div class="carousel-container">
+            <div class="carousel-track" id="carouselTrack">
+              <!-- First set -->
+              <div class="platform youtube">
+                <i class="fab fa-youtube"></i>
+                <span>YouTube</span>
+              </div>
+              <div class="platform instagram">
+                <i class="fab fa-instagram"></i>
+                <span>Instagram</span>
+              </div>
+              <div class="platform tiktok">
+                <i class="fab fa-tiktok"></i>
+                <span>TikTok</span>
+              </div>
+              <div class="platform facebook">
+                <i class="fab fa-facebook"></i>
+                <span>Facebook</span>
+              </div>
+              <div class="platform twitter">
+                <i class="fab fa-twitter"></i>
+                <span>Twitter</span>
+              </div>
+              <!-- Duplicate set for seamless loop -->
+              <div class="platform youtube">
+                <i class="fab fa-youtube"></i>
+                <span>YouTube</span>
+              </div>
+              <div class="platform instagram">
+                <i class="fab fa-instagram"></i>
+                <span>Instagram</span>
+              </div>
+              <div class="platform tiktok">
+                <i class="fab fa-tiktok"></i>
+                <span>TikTok</span>
+              </div>
+              <div class="platform facebook">
+                <i class="fab fa-facebook"></i>
+                <span>Facebook</span>
+              </div>
+              <div class="platform twitter">
+                <i class="fab fa-twitter"></i>
+                <span>Twitter</span>
+              </div>
+            </div>
+          </div>
+        </div></div>
+      </section>
+
+      <section class="container">
+        <div class="download-card">
+          <div class="input-group">
+            <div class="input-wrapper">
+              <input
+                type="text"
+                id="videoUrl"
+                class="url-input"
+                placeholder="Paste your video URL here..."
+                autocomplete="off"
+              />
+              <i class="fas fa-link input-icon"></i>
+            </div>
+          </div>
+          
+          <button class="download-btn" id="downloadBtn">
+            <div class="spinner" id="spinner"></div>
+            <i class="fas fa-download" id="downloadIcon"></i>
+            <span id="downloadText">Download Video</span>
+          </button>
+
+          <!-- Progress Indicator -->
+          <div class="progress-container" id="progressContainer">
+            <div class="progress-info">
+              <span id="progressSize">0 MB / 0 MB</span>
+              <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">Preparing download...</div>
+          </div>
+          
+          <div class="preview-card" id="previewCard">
+            <img id="thumbnail" class="preview-thumbnail" src="" alt="Video thumbnail" />
+            <h3 id="title" class="preview-title"></h3>
+            <div id="source" class="preview-source">
+              <i class="fas fa-play-circle"></i>
+              <span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide" id="guide">
+        <h2>How It Works</h2>
+        <p class="guide-subtitle">Download your favorite videos in just a few simple steps</p>
+        
+        <div class="guide-steps">
+          <div class="step">
+            <div class="step-icon">
+              <i class="fas fa-link"></i>
+            </div>
+            <h3>Copy URL</h3>
+            <p>Copy the video link from YouTube, Instagram, TikTok, Facebook, Twitter, Vimeo, or any supported platform.</p>
+          </div>
+          
+          <div class="step">
+            <div class="step-icon">
+              <i class="fas fa-paste"></i>
+            </div>
+            <h3>Paste & Preview</h3>
+            <p>Paste the URL in the input field above and get an instant preview with thumbnail and video details.</p>
+          </div>
+          
+          <div class="step">
+            <div class="step-icon">
+              <i class="fas fa-sliders-h"></i>
+            </div>
+            <h3>Choose Quality</h3>
+            <p>Select your preferred quality from 4K Ultra, 1080p HD, 720p, or let us automatically pick the best available.</p>
+          </div>
+          
+
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="contact">
+      <div class="footer-content">
+        <div class="social-links">
+          <a href="https://facebook.com/yourpage" target="_blank" class="social-link">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="https://twitter.com/yourhandle" target="_blank" class="social-link">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a href="https://instagram.com/yourhandle" target="_blank" class="social-link">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="https://linkedin.com/company/yourcompany" target="_blank" class="social-link">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="https://github.com/yourhandle" target="_blank" class="social-link">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="https://youtube.com/yourchannel" target="_blank" class="social-link">
+            <i class="fab fa-youtube"></i>
+          </a>
+        </div>
+        
+        <p class="footer-text">
+          Made by <a href="https://goatnova.online" target="_blank">GoatNova</a> | 
+          All Rights Reserved © 2025 | 
+          <a href="{{ url_for('privacy') }}">Privacy Policy</a> | 
+          <a href="{{ url_for('disclaimer') }}">Disclaimer</a>
+        </p>
       </div>
-    </div>
-
-    <div class="hero" id="home">
-      <h1>Download Videos Instantly</h1>
-      <div class="platforms">
-        <div class="platform youtube">
-          <i class="fab fa-youtube"></i>
-          <span>YouTube</span>
-        </div>
-        <div class="platform instagram">
-          <i class="fab fa-instagram"></i>
-          <span>Instagram</span>
-        </div>
-        <div class="platform tiktok">
-          <i class="fab fa-tiktok"></i>
-          <span>TikTok</span>
-        </div>
-        <div class="platform facebook">
-          <i class="fab fa-facebook"></i>
-          <span>Facebook</span>
-        </div>
-        <div class="platform snapchat">
-          <i class="fab fa-snapchat"></i>
-          <span>Snapchat</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="container">
-      <input
-        type="text"
-        id="video-url"
-        placeholder="Paste video URL here..."
-        required
-      />
-      <div id="spinner"></div>
-
-      <div id="preview">
-        <img id="thumbnail" src="" width="300" /><br />
-        <h3 id="title"></h3>
-        <p id="source"></p>
-        <button id="download-btn">Download Video</button>
-      </div>
-    </div>
-
-    <div class="guide" id="guide">
-      <h2>📘 How to Use SocialStream</h2>
-      <div class="guide-steps">
-        <div class="step">
-          <i class="fas fa-link"></i>
-          <p>
-            Copy the link of any YouTube, Instagram, TikTok, Facebook or
-            Snapchat video.
-          </p>
-        </div>
-        <div class="step">
-          <i class="fas fa-paste"></i>
-          <p>Paste the link in the input box above.</p>
-        </div>
-        <div class="step">
-          <i class="fas fa-eye"></i>
-          <p>Preview loads automatically with thumbnail & title.</p>
-        </div>
-        <div class="step">
-          <i class="fas fa-download"></i>
-          <p>Click "Download Video" to save it to your device.</p>
-        </div>
-      </div>
-    </div>
-
-    <footer id="contact">
-      <p>
-        Made by
-        <a href="https://goatnova.online" target="_blank"><b>GoatNova</b></a> |
-        All Rights Reserved © 2025
-      </p>
-
-      <div class="social-links">
-        <a
-          href="https://facebook.com/yourpage"
-          target="_blank"
-          class="facebook"
-        >
-          <i class="fab fa-facebook-f"></i> Facebook
-        </a>
-        <a
-          href="https://twitter.com/yourhandle"
-          target="_blank"
-          class="twitter"
-        >
-          <i class="fab fa-twitter"></i> Twitter
-        </a>
-        <a
-          href="https://instagram.com/yourhandle"
-          target="_blank"
-          class="instagram"
-        >
-          <i class="fab fa-instagram"></i> Instagram
-        </a>
-        <a
-          href="https://linkedin.com/company/yourcompany"
-          target="_blank"
-          class="linkedin"
-        >
-          <i class="fab fa-linkedin-in"></i> LinkedIn
-        </a>
-      </div>
-      <p>
-        <a href="{{ url_for('privacy') }}">Privacy Policy</a> |
-        <a href="{{ url_for('disclaimer') }}">Disclaimer</a>
-      </p>
     </footer>
-    <script type='text/javascript' src='//pl27759461.revenuecpmgate.com/ab/dc/15/abdc157fd984a178d3e56eab50d9bdbc.js'></script>
+
     <script>
+      // State management
       let currentUrl = "";
       let currentTitle = "";
-      const urlInput = document.getElementById("video-url");
-      const spinner = document.getElementById("spinner");
-      const previewDiv = document.getElementById("preview");
-      const downloadBtn = document.getElementById("download-btn");
-      let timeout = null;
+      let selectedQuality = "4k";
+      let isLoading = false;
+
+      // DOM elements
+      const navbar = document.getElementById('navbar');
+      const menuToggle = document.getElementById('menuToggle');
+      const navLinks = document.getElementById('navLinks');
+      const videoUrl = document.getElementById('videoUrl');
+      const downloadBtn = document.getElementById('downloadBtn');
+      const downloadIcon = document.getElementById('downloadIcon');
+      const downloadText = document.getElementById('downloadText');
+      const spinner = document.getElementById('spinner');
+      const previewCard = document.getElementById('previewCard');
+      const thumbnail = document.getElementById('thumbnail');
+      const title = document.getElementById('title');
+      const source = document.getElementById('source');
+      const qualityBtns = document.querySelectorAll('.quality-btn');
+      const progressContainer = document.getElementById('progressContainer');
+      const progressFill = document.getElementById('progressFill');
+      const progressSize = document.getElementById('progressSize');
+      const progressPercent = document.getElementById('progressPercent');
+      const progressText = document.getElementById('progressText');
+      const carouselTrack = document.getElementById('carouselTrack');
+      const carouselControls = document.getElementById('carouselControls');
+
+      let previewTimeout = null;
+
+      // Navbar scroll effect
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      });
+
+      // Mobile menu toggle
+      menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('show');
+      });
+
+      // Auto preview on URL input
+      videoUrl.addEventListener('input', schedulePreview);
+      videoUrl.addEventListener('paste', () => {
+        setTimeout(schedulePreview, 100);
+      });
 
       function schedulePreview() {
-        clearTimeout(timeout);
-        timeout = setTimeout(getPreview, 600);
+        clearTimeout(previewTimeout);
+        previewTimeout = setTimeout(getPreview, 800);
       }
-      urlInput.addEventListener("input", schedulePreview);
-      urlInput.addEventListener("paste", () =>
-        setTimeout(schedulePreview, 100)
-      );
 
       async function getPreview() {
-        const url = urlInput.value.trim();
+        const url = videoUrl.value.trim();
         if (!url) {
-          previewDiv.style.display = "none";
+          previewCard.style.display = 'none';
           return;
         }
 
         currentUrl = url;
-        spinner.style.display = "block";
-        previewDiv.style.display = "none";
+        setLoading(true);
+        previewCard.style.display = 'none';
+        
+        // Clean up any existing placeholders
+        const existingPlaceholder = previewCard.querySelector('.thumbnail-placeholder');
+        if (existingPlaceholder) {
+          existingPlaceholder.remove();
+        }
 
         try {
-          const res = await fetch("/preview", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ url }),
+          const response = await fetch('/preview', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url })
           });
-          const data = await res.json();
-          spinner.style.display = "none";
+
+          const data = await response.json();
+          setLoading(false);
 
           if (data.error) {
-            previewDiv.style.display = "none";
-            alert("❌ Preview failed: " + data.error);
+            showNotification('Preview failed: ' + data.error, 'error');
             return;
           }
 
-          document.getElementById("thumbnail").src = data.thumbnail;
-          document.getElementById("title").innerText = data.title;
-          document.getElementById("source").innerText =
-            "Source: " + (data.source || "Unknown");
-          previewDiv.style.display = "block";
+          // Show preview
+          if (data.thumbnail && data.thumbnail.trim()) {
+            // Show loading state
+            thumbnail.classList.add('loading');
+            thumbnail.style.display = 'block';
+            
+            // Add error handling for thumbnail loading
+            thumbnail.onerror = function() {
+              console.log('Thumbnail failed to load, showing placeholder');
+              this.classList.remove('loading');
+              this.style.display = 'none';
+              
+              // Remove any existing placeholder
+              const existingPlaceholder = this.parentNode.querySelector('.thumbnail-placeholder');
+              if (existingPlaceholder) {
+                existingPlaceholder.remove();
+              }
+              
+              // Add a placeholder
+              const placeholder = document.createElement('div');
+              placeholder.className = 'thumbnail-placeholder';
+              placeholder.innerHTML = '<i class="fas fa-image"></i>';
+              this.parentNode.insertBefore(placeholder, this);
+            };
+            
+            thumbnail.onload = function() {
+              console.log('Thumbnail loaded successfully');
+              this.classList.remove('loading');
+              this.style.display = 'block';
+              
+              // Remove any existing placeholder
+              const existingPlaceholder = this.parentNode.querySelector('.thumbnail-placeholder');
+              if (existingPlaceholder) {
+                existingPlaceholder.remove();
+              }
+            };
+            
+            // Use proxy for Instagram thumbnails to avoid CORS issues
+            if (data.source && data.source.toLowerCase().includes('instagram')) {
+              console.log('Using proxy for Instagram thumbnail:', data.thumbnail);
+              thumbnail.src = `/proxy-thumbnail?url=${encodeURIComponent(data.thumbnail)}`;
+            } else {
+              console.log('Loading direct thumbnail:', data.thumbnail);
+              thumbnail.src = data.thumbnail;
+            }
+          } else {
+            // No thumbnail available, show placeholder
+            console.log('No thumbnail provided, showing placeholder');
+            thumbnail.style.display = 'none';
+            thumbnail.classList.remove('loading');
+            
+            const existingPlaceholder = thumbnail.parentNode.querySelector('.thumbnail-placeholder');
+            if (!existingPlaceholder) {
+              const placeholder = document.createElement('div');
+              placeholder.className = 'thumbnail-placeholder';
+              placeholder.innerHTML = '<i class="fas fa-video"></i>';
+              thumbnail.parentNode.insertBefore(placeholder, thumbnail);
+            }
+          }
+          
+          title.textContent = data.title;
+          source.querySelector('span').textContent = data.source || 'Unknown';
+          previewCard.style.display = 'block';
           currentTitle = data.title;
-        } catch (err) {
-          spinner.style.display = "none";
-          alert("❌ Error fetching preview.");
+
+        } catch (error) {
+          setLoading(false);
+          showNotification('Error fetching preview', 'error');
         }
       }
 
-      downloadBtn.addEventListener("click", async () => {
-        if (!currentUrl) return alert("No video URL");
+      // Download functionality
+      downloadBtn.addEventListener('click', async () => {
+        if (!currentUrl || isLoading) return;
 
-        spinner.style.display = "block";
+        setLoading(true);
+        simulateDownloadProgress(); // Start progress indicator
 
         try {
-          const res = await fetch(
-            "/download?url=" + encodeURIComponent(currentUrl)
+          const response = await fetch(
+            `/download?url=${encodeURIComponent(currentUrl)}&quality=${selectedQuality}`
           );
 
-          const contentType = res.headers.get("content-type") || "";
-          if (contentType.includes("application/json")) {
-            const data = await res.json();
-            spinner.style.display = "none";
+          const contentType = response.headers.get('content-type') || '';
+          
+          if (contentType.includes('application/json')) {
+            const data = await response.json();
+            setLoading(false);
 
             if (data.error) {
-              alert("❌ Download error: " + data.error);
+              progressContainer.style.display = 'none'; // Hide progress on error
+              showNotification('Download error: ' + data.error, 'error');
               return;
             }
 
-            const a = document.createElement("a");
+            // Handle direct URL download
+            const a = document.createElement('a');
             a.href = data.direct_url;
-            a.download = (data.title || "video") + ".mp4";
+            a.download = (data.title || 'video') + '.mp4';
             document.body.appendChild(a);
             a.click();
             a.remove();
           } else {
-            const blob = await res.blob();
-            spinner.style.display = "none";
+            // Handle blob download
+            const blob = await response.blob();
+            setLoading(false);
 
             const downloadUrl = window.URL.createObjectURL(blob);
-            const a = document.createElement("a");
+            const a = document.createElement('a');
             a.href = downloadUrl;
-            a.download = (currentTitle || "video") + ".mp4";
+            a.download = (currentTitle || 'video') + '.mp4';
             document.body.appendChild(a);
             a.click();
             a.remove();
-
             window.URL.revokeObjectURL(downloadUrl);
           }
-        } catch (err) {
-          console.error("❌ Download error:", err);
-          alert("❌ Failed to fetch download link.");
-        } finally {
-          spinner.style.display = "none";
-          currentUrl = "";
-          currentTitle = "";
-          urlInput.value = "";
+
+          showNotification('Download completed successfully!', 'success');
+          
+          // Reset form
+          setTimeout(() => {
+            currentUrl = "";
+            currentTitle = "";
+            videoUrl.value = "";
+            previewCard.style.display = 'none';
+          }, 1000);
+
+        } catch (error) {
+          setLoading(false);
+          progressContainer.style.display = 'none'; // Hide progress on error
+          showNotification('Download failed. Please try again.', 'error');
         }
       });
 
-      document.querySelector(".menu-toggle").addEventListener("click", () => {
-        document.querySelector(".nav-links").classList.toggle("show");
+      function setLoading(loading) {
+        isLoading = loading;
+        downloadBtn.disabled = loading;
+        
+        if (loading) {
+          spinner.style.display = 'block';
+          downloadIcon.style.display = 'none';
+          downloadText.textContent = 'Processing...';
+        } else {
+          spinner.style.display = 'none';
+          downloadIcon.style.display = 'block';
+          downloadText.textContent = 'Download Video';
+        }
+      }
+
+      function showNotification(message, type = 'info') {
+        // Create notification element
+        const notification = document.createElement('div');
+        notification.style.cssText = `
+          position: fixed;
+          top: 20px;
+          right: 20px;
+          background: ${type === 'error' ? '#ef4444' : type === 'success' ? '#10b981' : '#fbbf24'};
+          color: ${type === 'error' || type === 'success' ? 'white' : '#1f2937'};
+          padding: 1rem 1.5rem;
+          border-radius: 12px;
+          box-shadow: 0 10px 25px rgba(251, 191, 36, 0.3);
+          z-index: 10000;
+          font-weight: 600;
+          max-width: 400px;
+          animation: slideInRight 0.3s ease-out;
+        `;
+        
+        notification.textContent = message;
+        document.body.appendChild(notification);
+
+        // Remove after 5 seconds
+        setTimeout(() => {
+          notification.style.animation = 'slideOutRight 0.3s ease-out';
+          setTimeout(() => {
+            document.body.removeChild(notification);
+          }, 300);
+        }, 5000);
+      }
+
+      // Add CSS animations for notifications
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes slideInRight {
+          from {
+            transform: translateX(100%);
+            opacity: 0;
+          }
+          to {
+            transform: translateX(0);
+            opacity: 1;
+          }
+        }
+        
+        @keyframes slideOutRight {
+          from {
+            transform: translateX(0);
+            opacity: 1;
+          }
+          to {
+            transform: translateX(100%);
+            opacity: 0;
+          }
+        }
+      `;
+      document.head.appendChild(style);
+
+      // Continuous Carousel - No stops, just flowing
+      function initContinuousCarousel() {
+        // The carousel runs purely on CSS animation
+        // No JavaScript needed for the continuous flow
+        // Animation is defined in CSS with @keyframes continuousScroll
+        
+        // Optional: Add touch interaction to pause/resume
+        if (carouselTrack) {
+          let touchStartX = 0;
+          
+          carouselTrack.addEventListener('touchstart', (e) => {
+            touchStartX = e.touches[0].clientX;
+            carouselTrack.style.animationPlayState = 'paused';
+          });
+          
+          carouselTrack.addEventListener('touchend', (e) => {
+            carouselTrack.style.animationPlayState = 'running';
+          });
+          
+          // Pause on hover for desktop
+          carouselTrack.addEventListener('mouseenter', () => {
+            carouselTrack.style.animationPlayState = 'paused';
+          });
+          
+          carouselTrack.addEventListener('mouseleave', () => {
+            carouselTrack.style.animationPlayState = 'running';
+          });
+        }
+      }
+
+      // Initialize continuous carousel
+      if (window.innerWidth <= 768) {
+        initContinuousCarousel();
+      }
+
+      // Handle window resize
+      window.addEventListener('resize', () => {
+        if (window.innerWidth <= 768) {
+          initContinuousCarousel();
+        }
+      });
+
+      // Download progress simulation
+      function simulateDownloadProgress() {
+        progressContainer.style.display = 'block';
+        let progress = 0;
+        
+        // Estimate file size based on quality
+        let baseSize = 30; // Base size in MB
+        switch(selectedQuality) {
+          case '4k': baseSize = 120; break;
+          case '1080p': baseSize = 80; break;
+          case '720p': baseSize = 50; break;
+          case '480p': baseSize = 25; break;
+          default: baseSize = 60; break;
+        }
+        
+        let totalSize = baseSize + Math.floor(Math.random() * 40); // Add some variation
+        let downloadedSize = 0;
+
+        const progressInterval = setInterval(() => {
+          // More realistic progress increments
+          let increment = Math.random() * 8 + 2; // 2-10% increments
+          if (progress > 80) increment = Math.random() * 3 + 1; // Slower near end
+          
+          progress += increment;
+          downloadedSize = (progress / 100) * totalSize;
+          
+          if (progress >= 100) {
+            progress = 100;
+            downloadedSize = totalSize;
+            clearInterval(progressInterval);
+            
+            // Hide progress after completion
+            setTimeout(() => {
+              progressContainer.style.display = 'none';
+              progressFill.style.width = '0%';
+            }, 2000);
+          }
+
+          // Update progress display
+          progressFill.style.width = `${progress}%`;
+          progressPercent.textContent = `${Math.round(progress)}%`;
+          progressSize.textContent = `${downloadedSize.toFixed(1)} MB / ${totalSize.toFixed(1)} MB`;
+          
+          // More detailed status messages based on platform
+          const isYouTube = currentUrl.includes('youtube.com') || currentUrl.includes('youtu.be');
+          const isInstagram = currentUrl.includes('instagram.com');
+          
+          if (progress < 10) {
+            progressText.textContent = isYouTube ? 'Bypassing YouTube restrictions...' : 'Connecting to server...';
+          } else if (progress < 25) {
+            progressText.textContent = isYouTube ? 'Trying advanced YouTube methods...' : 'Fetching video information...';
+          } else if (progress < 40) {
+            progressText.textContent = isYouTube ? 'Found working YouTube strategy...' : 'Starting download...';
+          } else if (progress < 75) {
+            progressText.textContent = 'Downloading video stream...';
+          } else if (progress < 90) {
+            progressText.textContent = 'Processing audio track...';
+          } else if (progress < 98) {
+            progressText.textContent = 'Merging audio and video...';
+          } else {
+            progressText.textContent = 'Finalizing download...';
+          }
+        }, 300); // Slightly slower updates for more realistic feel
+      }
+
+      // Navigation active state and smooth scrolling
+      const navLinksElements = document.querySelectorAll('.nav-link');
+      
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          
+          // Update active state for nav links
+          if (this.classList.contains('nav-link')) {
+            navLinksElements.forEach(link => link.classList.remove('active'));
+            this.classList.add('active');
+          }
+          
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+          
+          // Close mobile menu if open
+          navLinks.classList.remove('show');
+        });
+      });
+
+      // Update active nav link on scroll
+      window.addEventListener('scroll', () => {
+        const sections = document.querySelectorAll('section[id], main[id]');
+        const scrollPos = window.scrollY + 100;
+
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop;
+          const sectionHeight = section.offsetHeight;
+          const sectionId = section.getAttribute('id');
+
+          if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+            navLinksElements.forEach(link => {
+              link.classList.remove('active');
+              if (link.getAttribute('href') === `#${sectionId}`) {
+                link.classList.add('active');
+              }
+            });
+          }
+        });
       });
     </script>
   </body>
