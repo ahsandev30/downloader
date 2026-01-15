@@ -626,43 +626,6 @@ def download():
                         }
                     },
                 },
-            ]       "format": selected_format,
-                    "merge_output_format": "mp4",
-                    "logger": QuietLogger(),
-                    "extractor_args": {
-                        "youtube": {
-                            "player_client": ["ios_embedded"],
-                            "skip": ["hls", "dash"] if quality in ["480p", "720p"] else ["hls"],
-                        }
-                    },
-                    "http_headers": {
-                        "User-Agent": "com.google.ios.youtube/18.49.3 (iPhone15,2; U; CPU iOS 16_7_2 like Mac OS X;)",
-                        "X-YouTube-Client-Name": "5",
-                        "X-YouTube-Client-Version": "18.49.3",
-                    }
-                },
-                # Strategy 6: Desktop with specific bypass
-                {
-                    "format": "best[height<=720][acodec!=none][vcodec!=none]/18/best" if quality in ["480p", "720p"] else selected_format,
-                    "merge_output_format": "mp4",
-                    "logger": QuietLogger(),
-                    "extractor_args": {
-                        "youtube": {
-                            "player_client": ["web"],
-                            "skip": ["hls", "dash"] if quality in ["480p", "720p"] else [],
-                        }
-                    },
-                    "http_headers": {
-                        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-                        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
-                        "Accept-Language": "en-US,en;q=0.5",
-                        "Cache-Control": "no-cache",
-                    }
-                },
-                # Strategy 7: Use pytube as YouTube fallback
-                {
-                    "use_pytube": True,
-                },
             ]
         else:
             # Universal strategies for other platforms
